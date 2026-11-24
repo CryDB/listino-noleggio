@@ -1,0 +1,584 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Preventivatore noleggio · demo</title></head><body style="margin:0"><!-- =========================================================
+     PREVENTIVATORE NOLEGGIO A LUNGO TERMINE · versione per agenzie
+     Si personalizza SOLO il blocco "CONFIGURAZIONE AGENZIA" nello script in fondo:
+     nome, logo, colori, ricarico, contatti, webhook del CRM.
+     Le offerte, i prezzi e le foto arrivano dal catalogo unico aggiornato ogni settimana.
+     Meta da inserire nel pannello SEO della pagina (non qui):
+       title: Noleggio a lungo termine · offerte della settimana | [NOME AGENZIA]
+       description: Auto e veicoli commerciali a noleggio a lungo termine: scegli durata, km e anticipo e vedi subito il canone. Preventivo gratuito.
+     ========================================================= -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<div id="rc-lp-nlt" class="nlt">
+  <header class="nlt-head">
+    <a class="nlt-head__logo" href="#" data-sito><img src="" alt="" width="160" height="44" decoding="async" data-logo hidden><span data-nome-testo></span></a>
+    <a class="nlt-head__wa" href="#" data-wa target="_blank" rel="noopener">Scrivici su WhatsApp</a>
+  </header>
+
+  <main>
+    <section class="nlt-hero" aria-labelledby="nlt-h1">
+      <h1 id="nlt-h1" class="nlt-hero__title nlt-in" style="--d:0s">Noleggio a lungo termine: le offerte di questa settimana</h1>
+      <p class="nlt-hero__sub nlt-in" style="--d:.08s">Scegli l'auto, imposta durata, chilometri e anticipo: il canone si aggiorna subito. Bollo, assicurazione e manutenzione sono già dentro.</p>
+      <p class="nlt-hero__agg nlt-in" style="--d:.14s" data-aggiornato>Listino in caricamento…</p>
+    </section>
+
+    <section class="nlt-filtri" aria-label="Filtra le offerte">
+      <div class="nlt-filtri__riga">
+        <label class="nlt-campo nlt-campo--cerca"><span class="nlt-sr">Cerca</span>
+          <input type="search" placeholder="Cerca marca o modello" data-f="testo" autocomplete="off">
+        </label>
+        <div class="nlt-iva" role="group" aria-label="Prezzi">
+          <button type="button" class="nlt-iva__btn is-active" data-iva="esclusa">P.IVA (IVA escl.)</button>
+          <button type="button" class="nlt-iva__btn" data-iva="inclusa">Privato (IVA incl.)</button>
+        </div>
+      </div>
+      <div class="nlt-filtri__riga nlt-filtri__riga--sel">
+        <label class="nlt-campo"><span>Marca</span><select data-f="marca"><option value="">Tutte</option></select></label>
+        <label class="nlt-campo"><span>Tipo</span><select data-f="categoria"><option value="">Tutti</option></select></label>
+        <label class="nlt-campo"><span>Alimentazione</span><select data-f="alim"><option value="">Tutte</option></select></label>
+        <label class="nlt-campo"><span>Canone fino a</span><select data-f="max"><option value="">Qualsiasi</option></select></label>
+        <label class="nlt-campo"><span>Ordina</span><select data-f="ordine">
+          <option value="prezzo">Canone più basso</option><option value="prezzo-">Canone più alto</option><option value="marca">Marca A-Z</option>
+        </select></label>
+      </div>
+      <div class="nlt-chip" role="group" aria-label="Condizione">
+        <button type="button" class="nlt-chip__btn is-active" data-tipo="">Tutte</button>
+        <button type="button" class="nlt-chip__btn" data-tipo="Nuovo">Nuove</button>
+        <button type="button" class="nlt-chip__btn" data-tipo="Green">Elettriche e ibride</button>
+        <button type="button" class="nlt-chip__btn" data-tipo="Usato">Usato garantito</button>
+        <button type="button" class="nlt-chip__btn" data-tipo="Commerciale">Veicoli commerciali</button>
+        <button type="button" class="nlt-chip__btn" data-tipo="neo">Per neopatentati</button>
+      </div>
+      <p class="nlt-conta" aria-live="polite" data-conta></p>
+    </section>
+
+    <section class="nlt-griglia" data-griglia aria-label="Offerte">
+      <div class="nlt-card nlt-card--vuota"></div><div class="nlt-card nlt-card--vuota"></div><div class="nlt-card nlt-card--vuota"></div>
+    </section>
+    <div class="nlt-altre"><button type="button" class="nlt-btn nlt-btn--sec" data-altre hidden>Mostra altre offerte</button></div>
+
+    <section class="nlt-info" aria-labelledby="nlt-info-t">
+      <h2 id="nlt-info-t">Cosa comprende il canone</h2>
+      <ul>
+        <li><strong>Bollo e immatricolazione</strong>: l'auto arriva targata e pronta a partire.</li>
+        <li><strong>RCA, furto e incendio, danni</strong>: con le penali indicate nella scheda di ogni auto.</li>
+        <li><strong>Manutenzione ordinaria e straordinaria</strong> e assistenza stradale.</li>
+        <li><strong>Gomme invernali e auto sostitutiva</strong>: incluse o aggiungibili, lo vedi nella configurazione.</li>
+      </ul>
+      <p class="nlt-nota">Prezzi indicativi, soggetti a disponibilità e all'approvazione della pratica di credito. Il preventivo definitivo te lo invia un nostro consulente.</p>
+    </section>
+  </main>
+
+  <div class="nlt-modal" data-modal hidden role="dialog" aria-modal="true" aria-labelledby="nlt-m-titolo">
+    <div class="nlt-modal__fondo" data-chiudi></div>
+    <div class="nlt-modal__box">
+      <button type="button" class="nlt-modal__x" data-chiudi aria-label="Chiudi">×</button>
+      <div class="nlt-det">
+        <div class="nlt-det__foto"><img src="" alt="" width="1000" height="600" data-m-foto></div>
+        <div class="nlt-det__corpo">
+          <p class="nlt-det__tag" data-m-tag></p>
+          <h2 id="nlt-m-titolo" class="nlt-det__titolo" data-m-titolo></h2>
+          <p class="nlt-det__vers" data-m-vers></p>
+
+          <div class="nlt-conf" data-conf>
+            <label class="nlt-campo"><span>Durata</span><select data-c="durata"></select></label>
+            <label class="nlt-campo"><span>Chilometri</span><select data-c="km"></select></label>
+            <label class="nlt-campo"><span>Anticipo</span><select data-c="anticipo"></select></label>
+            <label class="nlt-opz" data-opz="g"><input type="checkbox" data-c="gomme"><span>Gomme invernali <em data-g-prezzo></em></span></label>
+            <label class="nlt-opz" data-opz="s"><input type="checkbox" data-c="sost"><span>Auto sostitutiva <em data-s-prezzo></em></span></label>
+          </div>
+
+          <div class="nlt-prezzo">
+            <p class="nlt-prezzo__valore"><span data-m-canone>–</span><small> €/mese</small></p>
+            <p class="nlt-prezzo__iva" data-m-iva></p>
+            <p class="nlt-prezzo__ant" data-m-anticipo></p>
+          </div>
+
+          <button type="button" class="nlt-btn" data-apri-form>Richiedi il preventivo gratuito</button>
+
+          <details class="nlt-scheda"><summary>Scheda tecnica e condizioni</summary><dl data-m-scheda></dl></details>
+        </div>
+      </div>
+
+      <form class="nlt-form" data-form hidden novalidate>
+        <h3 class="nlt-form__titolo">Ti richiamiamo con il preventivo</h3>
+        <p class="nlt-form__riep" data-riep></p>
+        <div class="nlt-form__griglia">
+          <label class="nlt-campo"><span>Nome</span><input name="first_name" type="text" autocomplete="given-name" autocapitalize="words" required></label>
+          <label class="nlt-campo"><span>Cognome</span><input name="last_name" type="text" autocomplete="family-name" autocapitalize="words" required></label>
+          <label class="nlt-campo"><span>Telefono</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+          <label class="nlt-campo"><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required></label>
+          <label class="nlt-campo"><span>Città</span><input name="city" type="text" autocomplete="address-level2" autocapitalize="words"></label>
+          <label class="nlt-campo"><span>Sei</span><select name="profilo" required>
+            <option value="">Scegli</option><option>Privato</option><option>Libero professionista / ditta individuale</option><option>Società</option><option>Agente di commercio</option>
+          </select></label>
+          <label class="nlt-campo"><span>Quando ti serve l'auto</span><select name="quando_serve_auto">
+            <option value="">Scegli</option><option>Il prima possibile</option><option>Entro 3 mesi</option><option>Entro 6 mesi</option><option>Mi sto informando</option>
+          </select></label>
+          <label class="nlt-campo"><span>Quando preferisci essere chiamato</span><select name="quando_chiamare">
+            <option value="">Indifferente</option><option>Mattina</option><option>Pausa pranzo</option><option>Pomeriggio</option><option>Sera</option>
+          </select></label>
+        </div>
+        <label class="nlt-campo"><span>Note (facoltativo)</span><textarea name="note" rows="2"></textarea></label>
+        <label class="nlt-check"><input name="privacy" type="checkbox" required>
+          <span>Ho letto l'<a href="#" data-privacy target="_blank" rel="noopener">informativa privacy</a> e acconsento al trattamento dei dati per ricevere il preventivo.</span></label>
+        <label class="nlt-check"><input name="marketing" type="checkbox"><span>Facoltativo: voglio ricevere le nuove offerte.</span></label>
+        <input class="nlt-hp" name="sito_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="nlt-form__err" role="alert" hidden></p>
+        <button class="nlt-btn" type="submit">Richiedi il preventivo gratuito</button>
+        <button class="nlt-btn nlt-btn--link" type="button" data-indietro>← Torna alla configurazione</button>
+      </form>
+
+      <div class="nlt-ok" data-ok hidden>
+        <h3>Richiesta ricevuta</h3>
+        <p>Un nostro consulente ti contatta a breve con il preventivo per <strong data-ok-auto></strong>.</p>
+        <a class="nlt-btn nlt-btn--sec" href="#" data-wa target="_blank" rel="noopener">Hai fretta? Scrivici su WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="nlt-foot"><p data-footer></p></footer>
+</div>
+
+<style>
+#rc-lp-nlt{
+  --c-fondo:#F6F7F9; --c-card:#FFFFFF; --c-testo:#14161A; --c-testo-2:#5B616B; --c-bordo:#E3E6EB;
+  --c-accento:#0B5FFF; --c-accento-testo:#FFFFFF; --c-prezzo:#0B5FFF;
+  --f:'Manrope',-apple-system,'Segoe UI',Roboto,sans-serif; --r:14px; --max:1200px;
+  overflow-x:clip; background:var(--c-fondo); color:var(--c-testo); font-family:var(--f); font-size:16px; line-height:1.55; -webkit-text-size-adjust:100%;
+}
+#rc-lp-nlt *,#rc-lp-nlt *::before,#rc-lp-nlt *::after{box-sizing:border-box}
+#rc-lp-nlt img{max-width:100%;display:block}
+#rc-lp-nlt a{color:inherit}
+#rc-lp-nlt button,#rc-lp-nlt input,#rc-lp-nlt select,#rc-lp-nlt textarea{font-family:inherit;font-size:16px}
+#rc-lp-nlt :focus-visible{outline:3px solid var(--c-accento);outline-offset:2px}
+#rc-lp-nlt [hidden]{display:none !important}
+#rc-lp-nlt .nlt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#rc-lp-nlt main>section,#rc-lp-nlt .nlt-head,#rc-lp-nlt .nlt-foot,#rc-lp-nlt .nlt-altre{max-width:var(--max);margin:0 auto;padding-left:16px;padding-right:16px}
+
+#rc-lp-nlt .nlt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+#rc-lp-nlt .nlt-head__logo{display:flex;align-items:center;min-height:48px;text-decoration:none;font-weight:800;font-size:20px;min-width:0}
+#rc-lp-nlt .nlt-head__logo img{height:40px;width:auto;max-width:180px;object-fit:contain}
+#rc-lp-nlt .nlt-head__wa{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--c-bordo);border-radius:999px;background:var(--c-card);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+
+#rc-lp-nlt .nlt-hero{padding-top:18px;padding-bottom:18px}
+#rc-lp-nlt .nlt-hero__title{margin:0;font-size:clamp(28px,6vw,46px);line-height:1.1;font-weight:800;letter-spacing:-.02em;max-width:22ch}
+#rc-lp-nlt .nlt-hero__sub{margin:12px 0 0;max-width:46rem;color:var(--c-testo-2);font-size:17px}
+#rc-lp-nlt .nlt-hero__agg{margin:10px 0 0;font-size:14px;color:var(--c-testo-2)}
+#rc-lp-nlt .nlt-in{opacity:0;animation:nltSu .5s ease var(--d,0s) forwards}
+@keyframes nltSu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes nltPulsa{0%,100%{opacity:.55}50%{opacity:1}}
+
+#rc-lp-nlt .nlt-filtri{background:var(--c-fondo);padding-top:10px;padding-bottom:8px}
+#rc-lp-nlt .nlt-filtri__riga{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px}
+#rc-lp-nlt .nlt-filtri__riga--sel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#rc-lp-nlt .nlt-campo{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:13px;font-weight:600;color:var(--c-testo-2)}
+#rc-lp-nlt .nlt-campo input,#rc-lp-nlt .nlt-campo select,#rc-lp-nlt .nlt-campo textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--c-bordo);border-radius:10px;background:var(--c-card);color:var(--c-testo);font-weight:500}
+#rc-lp-nlt .nlt-campo--cerca{flex:1 1 260px}
+#rc-lp-nlt .nlt-iva{display:inline-flex;border:1px solid var(--c-bordo);border-radius:999px;background:var(--c-card);padding:3px}
+#rc-lp-nlt .nlt-iva__btn{min-height:42px;padding:0 14px;border:0;border-radius:999px;background:transparent;font-weight:600;font-size:14px;cursor:pointer;color:var(--c-testo-2)}
+#rc-lp-nlt .nlt-iva__btn.is-active{background:var(--c-testo);color:#fff}
+#rc-lp-nlt .nlt-chip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+#rc-lp-nlt .nlt-chip__btn{flex:0 0 auto;min-height:40px;padding:0 14px;border:1px solid var(--c-bordo);border-radius:999px;background:var(--c-card);font-weight:600;font-size:14px;cursor:pointer;color:var(--c-testo)}
+#rc-lp-nlt .nlt-chip__btn.is-active{background:var(--c-accento);border-color:var(--c-accento);color:var(--c-accento-testo)}
+#rc-lp-nlt .nlt-conta{margin:6px 0 0;font-size:14px;color:var(--c-testo-2)}
+
+#rc-lp-nlt .nlt-griglia{display:grid;grid-template-columns:1fr;gap:14px;padding-top:6px;padding-bottom:10px}
+#rc-lp-nlt .nlt-card{display:flex;flex-direction:column;background:var(--c-card);border:1px solid var(--c-bordo);border-radius:var(--r);overflow:hidden;cursor:pointer;text-align:left;padding:0;color:inherit;transition:transform .2s ease,box-shadow .2s ease}
+#rc-lp-nlt .nlt-card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(20,22,26,.08)}
+#rc-lp-nlt .nlt-card--vuota{min-height:330px;animation:nltPulsa 1.4s ease infinite;cursor:default}
+#rc-lp-nlt .nlt-card__foto{position:relative;aspect-ratio:16/10;background:#fff;display:flex;align-items:center;justify-content:center;padding:10px}
+#rc-lp-nlt .nlt-card__foto img{width:100%;height:100%;object-fit:contain}
+#rc-lp-nlt .nlt-card__badge{position:absolute;top:10px;left:10px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:var(--c-testo);color:#fff}
+#rc-lp-nlt .nlt-card__badge--Green{background:#0E8A4F}#rc-lp-nlt .nlt-card__badge--Usato{background:#7A4CE0}
+#rc-lp-nlt .nlt-card__corpo{padding:12px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+#rc-lp-nlt .nlt-card__marca{margin:0;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--c-testo-2)}
+#rc-lp-nlt .nlt-card__modello{margin:0;font-size:20px;font-weight:800;line-height:1.2}
+#rc-lp-nlt .nlt-card__vers{margin:0;font-size:14px;color:var(--c-testo-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#rc-lp-nlt .nlt-card__tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+#rc-lp-nlt .nlt-card__tags span{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--c-fondo);color:var(--c-testo-2);font-weight:600}
+#rc-lp-nlt .nlt-card__prezzo{margin:auto 0 0;padding-top:8px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+#rc-lp-nlt .nlt-card__da{font-size:13px;color:var(--c-testo-2)}
+#rc-lp-nlt .nlt-card__euro{font-size:28px;font-weight:800;color:var(--c-prezzo);letter-spacing:-.02em}
+#rc-lp-nlt .nlt-card__cond{width:100%;font-size:12.5px;color:var(--c-testo-2)}
+#rc-lp-nlt .nlt-altre{text-align:center;padding-bottom:24px}
+
+#rc-lp-nlt .nlt-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:0 20px;border:0;border-radius:12px;background:var(--c-accento);color:var(--c-accento-testo);font-weight:700;font-size:16px;cursor:pointer;text-decoration:none}
+#rc-lp-nlt .nlt-btn--sec{background:var(--c-card);color:var(--c-testo);border:1px solid var(--c-bordo);width:auto}
+#rc-lp-nlt .nlt-btn--link{background:transparent;color:var(--c-testo-2);min-height:44px;font-weight:600}
+#rc-lp-nlt .nlt-btn[disabled]{opacity:.6;cursor:wait}
+
+#rc-lp-nlt .nlt-info{padding-top:12px;padding-bottom:28px}
+#rc-lp-nlt .nlt-info h2{font-size:22px;margin:0 0 8px}
+#rc-lp-nlt .nlt-info ul{margin:0;padding-left:20px;color:var(--c-testo-2)}
+#rc-lp-nlt .nlt-nota{font-size:13px;color:var(--c-testo-2)}
+#rc-lp-nlt .nlt-foot{padding-top:16px;padding-bottom:28px;font-size:13px;color:var(--c-testo-2);border-top:1px solid var(--c-bordo)}
+
+#rc-lp-nlt .nlt-modal{position:fixed;inset:0;z-index:9990;display:flex;align-items:flex-end;justify-content:center}
+#rc-lp-nlt .nlt-modal[hidden]{display:none}
+#rc-lp-nlt .nlt-modal__fondo{position:absolute;inset:0;background:rgba(10,12,16,.55)}
+#rc-lp-nlt .nlt-modal__box{position:relative;width:100%;max-width:980px;max-height:94vh;overflow-y:auto;background:var(--c-card);border-radius:18px 18px 0 0;padding:18px 16px 22px;-webkit-overflow-scrolling:touch}
+#rc-lp-nlt .nlt-modal__x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:var(--c-fondo);font-size:26px;line-height:1;cursor:pointer;z-index:2}
+#rc-lp-nlt .nlt-det{display:grid;grid-template-columns:1fr;gap:14px}
+#rc-lp-nlt .nlt-det__foto{background:#fff;border-radius:12px;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+#rc-lp-nlt .nlt-det__foto img{width:100%;height:100%;object-fit:contain}
+#rc-lp-nlt .nlt-det__tag{margin:0;font-size:13px;font-weight:700;color:var(--c-testo-2);letter-spacing:.04em}
+#rc-lp-nlt .nlt-det__titolo{margin:2px 0 0;font-size:26px;line-height:1.15;font-weight:800}
+#rc-lp-nlt .nlt-det__vers{margin:4px 0 12px;color:var(--c-testo-2);font-size:15px}
+#rc-lp-nlt .nlt-conf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#rc-lp-nlt .nlt-opz{grid-column:span 3;display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:600}
+#rc-lp-nlt .nlt-opz input{width:22px;height:22px;accent-color:var(--c-accento)}
+#rc-lp-nlt .nlt-opz em{font-style:normal;color:var(--c-testo-2);font-weight:500}
+#rc-lp-nlt .nlt-opz.is-off{display:none}
+#rc-lp-nlt .nlt-prezzo{margin:12px 0;padding:14px 16px;border-radius:12px;background:var(--c-fondo)}
+#rc-lp-nlt .nlt-prezzo__valore{margin:0;font-size:40px;font-weight:800;color:var(--c-prezzo);letter-spacing:-.02em;line-height:1.1}
+#rc-lp-nlt .nlt-prezzo__valore small{font-size:16px;color:var(--c-testo-2);font-weight:600}
+#rc-lp-nlt .nlt-prezzo__iva,#rc-lp-nlt .nlt-prezzo__ant{margin:4px 0 0;font-size:14px;color:var(--c-testo-2)}
+#rc-lp-nlt .nlt-scheda{margin-top:14px;border-top:1px solid var(--c-bordo);padding-top:10px}
+#rc-lp-nlt .nlt-scheda summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+#rc-lp-nlt .nlt-scheda dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:6px 0 0;font-size:14px}
+#rc-lp-nlt .nlt-scheda dt{color:var(--c-testo-2)}#rc-lp-nlt .nlt-scheda dd{margin:0;font-weight:600}
+#rc-lp-nlt .nlt-form,#rc-lp-nlt .nlt-ok{margin-top:6px}
+#rc-lp-nlt .nlt-form[hidden],#rc-lp-nlt .nlt-ok[hidden],#rc-lp-nlt .nlt-det[hidden],#rc-lp-nlt .nlt-det__foto[hidden],#rc-lp-nlt [data-wa][hidden],#rc-lp-nlt .nlt-altre [hidden]{display:none}
+#rc-lp-nlt .nlt-form__titolo,#rc-lp-nlt .nlt-ok h3{margin:0 0 4px;font-size:22px;padding-right:48px}
+#rc-lp-nlt .nlt-form__riep{margin:0 0 12px;color:var(--c-testo-2);font-size:14px}
+#rc-lp-nlt .nlt-form__griglia{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:10px}
+#rc-lp-nlt .nlt-check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:14px;color:var(--c-testo-2)}
+#rc-lp-nlt .nlt-check input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;accent-color:var(--c-accento)}
+#rc-lp-nlt .nlt-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#rc-lp-nlt .nlt-form__err{color:#C62828;font-weight:600;font-size:14px}
+#rc-lp-nlt [aria-invalid="true"]{border-color:#C62828 !important}
+
+@media (min-width:640px){
+  #rc-lp-nlt .nlt-griglia{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #rc-lp-nlt .nlt-filtri__riga--sel{grid-template-columns:repeat(5,minmax(0,1fr))}
+  #rc-lp-nlt .nlt-form__griglia{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #rc-lp-nlt .nlt-modal{align-items:center;padding:20px}
+  #rc-lp-nlt .nlt-modal__box{border-radius:18px;padding:24px}
+}
+@media (min-width:980px){
+  #rc-lp-nlt .nlt-griglia{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #rc-lp-nlt .nlt-det{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+  #rc-lp-nlt .nlt-filtri{position:sticky;top:0;z-index:5}
+}
+@media (prefers-reduced-motion:reduce){
+  #rc-lp-nlt .nlt-in{animation:none;opacity:1}
+  #rc-lp-nlt .nlt-card,#rc-lp-nlt .nlt-card--vuota{transition:none;animation:none}
+}
+</style>
+
+<script>
+window.addEventListener('load', function () {
+  var root = document.getElementById('rc-lp-nlt');
+  if (!root) return;
+
+  /* ===================== CONFIGURAZIONE AGENZIA ===================== */
+  var CONFIG = {
+    nome: 'Agenzia Demo',
+    logo: '',                       /* URL del logo dalla Media Library (vuoto = nome in testo) */
+    sito: '',                       /* link del logo */
+    colori: { accento: '#0B5FFF', accentoTesto: '#FFFFFF', prezzo: '#0B5FFF' },
+    ricarico: 20,                   /* euro al mese, IVA esclusa, aggiunti a ogni canone */
+    ivaPredefinita: 'esclusa',      /* 'esclusa' (partite IVA) o 'inclusa' (privati) */
+    whatsapp: '',                   /* es. 393331234567 */
+    privacyUrl: '',
+    webhook: '',                    /* URL del webhook in entrata del flusso nel CRM */
+    thankyou: '',                   /* facoltativo: pagina di ringraziamento; vuoto = messaggio nella finestra */
+    footer: '',                     /* ragione sociale, P.IVA, sede */
+    catalogo: 'catalogo.json'
+  };
+  /* =================================================================== */
+
+  var IVA = 0.22, PAGINA = 18;
+  var stato = { tutte: [], vista: [], mostrate: 0, iva: CONFIG.ivaPredefinita, tipo: '', auto: null, sel: null };
+  var $ = function (s, el) { return (el || root).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || root).querySelectorAll(s)); };
+  var base = CONFIG.catalogo.replace(/[^\/]*$/, '');
+  var params = new URLSearchParams(location.search);
+  /* chi ha condiviso il link: ?agente=nome (il lead arriva assegnato a lui) */
+  var agente = params.get('agente') || params.get('venditore') || '';
+
+  /* ---------- marchio dell'agenzia ---------- */
+  root.style.setProperty('--c-accento', CONFIG.colori.accento);
+  root.style.setProperty('--c-accento-testo', CONFIG.colori.accentoTesto);
+  root.style.setProperty('--c-prezzo', CONFIG.colori.prezzo);
+  if (CONFIG.logo) { var lg = $('[data-logo]'); lg.src = CONFIG.logo; lg.alt = CONFIG.nome; lg.hidden = false; }
+  else { $('[data-nome-testo]').textContent = CONFIG.nome; }
+  if (CONFIG.sito) $('[data-sito]').href = CONFIG.sito;
+  $$('[data-wa]').forEach(function (a) {
+    if (CONFIG.whatsapp) a.href = 'https://wa.me/' + CONFIG.whatsapp; else a.hidden = true;
+  });
+  if (CONFIG.privacyUrl) $('[data-privacy]').href = CONFIG.privacyUrl;
+  $('[data-footer]').textContent = CONFIG.footer || CONFIG.nome;
+
+  /* ---------- prezzi ---------- */
+  function nomeAuto(a) { return a.versione.toUpperCase().indexOf(a.marca) === 0 ? a.versione : a.marca + ' ' + a.versione; }
+  function urlFoto(a) { return /^https?:/.test(a.foto) ? a.foto : base + a.foto; }
+  function euro(n) { return Math.round(n).toLocaleString('it-IT'); }
+  function conIva(n) { return stato.iva === 'inclusa' ? n * (1 + IVA) : n; }
+  function canone(c, gomme, sost) {
+    var v = c[4] + CONFIG.ricarico;
+    if (gomme && typeof c[5] === 'number') v += c[5];
+    if (sost && typeof c[6] === 'number') v += c[6];
+    return v;
+  }
+  function minimo(a) { return Math.min.apply(null, a.combo.map(function (c) { return c[4]; })) + CONFIG.ricarico; }
+  function kmTesto(c) { return c[1].toLocaleString('it-IT') + (c[2] ? ' km totali' : ' km/anno'); }
+  function ivaTesto() { return stato.iva === 'inclusa' ? 'IVA inclusa' : 'IVA esclusa'; }
+
+  /* ---------- caricamento catalogo ---------- */
+  fetch(CONFIG.catalogo, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (cat) {
+    stato.tutte = cat.offerte.filter(function (a) { return a.combo && a.combo.length; });
+    var d = new Date(cat.aggiornato);
+    $('[data-aggiornato]').textContent = 'Listino aggiornato al ' + d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + stato.tutte.length + ' offerte';
+    riempiFiltri();
+    impostaIva(stato.iva);
+    apriDaLink();
+  }).catch(function () {
+    $('[data-aggiornato]').textContent = '';
+    $('[data-griglia]').innerHTML = '<p>Il listino non si è caricato. Ricarica la pagina o scrivici: ti mandiamo noi le offerte.</p>';
+  });
+
+  function opzioni(sel, valori) {
+    valori.forEach(function (v) { var o = document.createElement('option'); o.value = v[0]; o.textContent = v[1]; sel.appendChild(o); });
+  }
+  function unici(campo) {
+    var s = {}; stato.tutte.forEach(function (a) { if (a[campo]) s[a[campo]] = 1; });
+    return Object.keys(s).sort(function (x, y) { return x.localeCompare(y, 'it'); });
+  }
+  function riempiFiltri() {
+    opzioni($('[data-f="marca"]'), unici('marca').map(function (m) { return [m, m.charAt(0) + m.slice(1).toLowerCase()]; }));
+    opzioni($('[data-f="categoria"]'), unici('categoria').map(function (m) { return [m, m]; }));
+    opzioni($('[data-f="alim"]'), unici('alimentazione').map(function (m) { return [m, m]; }));
+    opzioni($('[data-f="max"]'), [200, 250, 300, 350, 400, 500, 600, 800].map(function (v) { return [v, v + ' €/mese']; }));
+  }
+
+  /* ---------- filtri ---------- */
+  function filtra() {
+    var t = ($('[data-f="testo"]').value || '').trim().toLowerCase();
+    var marca = $('[data-f="marca"]').value, cat = $('[data-f="categoria"]').value, alim = $('[data-f="alim"]').value;
+    var max = Number($('[data-f="max"]').value) || 0, ord = $('[data-f="ordine"]').value;
+    stato.vista = stato.tutte.filter(function (a) {
+      if (marca && a.marca !== marca) return false;
+      if (cat && a.categoria !== cat) return false;
+      if (alim && a.alimentazione !== alim) return false;
+      if (stato.tipo === 'Commerciale' && a.veicolo !== 'Commerciale') return false;
+      if (stato.tipo === 'neo' && !a.neopatentati) return false;
+      if (['Nuovo', 'Green', 'Usato'].indexOf(stato.tipo) > -1 && a.tipo !== stato.tipo) return false;
+      if (max && conIva(minimo(a)) > max) return false;
+      if (t && (a.marca + ' ' + a.modello + ' ' + a.versione).toLowerCase().indexOf(t) === -1) return false;
+      return true;
+    });
+    stato.vista.sort(function (x, y) {
+      if (ord === 'marca') return (x.marca + x.modello).localeCompare(y.marca + y.modello, 'it');
+      return ord === 'prezzo-' ? minimo(y) - minimo(x) : minimo(x) - minimo(y);
+    });
+    stato.mostrate = 0;
+    $('[data-griglia]').innerHTML = '';
+    $('[data-conta]').textContent = stato.vista.length ? stato.vista.length + ' offerte' : '';
+    if (!stato.vista.length) $('[data-griglia]').innerHTML = '<p>Nessuna offerta con questi filtri. Prova a toglierne uno.</p>';
+    altre();
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function card(a) {
+    var c = a.combo[a.base], b = document.createElement('button');
+    b.type = 'button'; b.className = 'nlt-card'; b.setAttribute('data-id', a.id);
+    var etichetta = a.tipo === 'Usato' ? 'Usato garantito' : a.tipo === 'Green' ? 'Elettrica/ibrida' : 'Nuova';
+    var tags = [a.alimentazione, a.cambio, a.cv ? a.cv + ' CV' : '', a.neopatentati ? 'Neopatentati' : ''].filter(Boolean).slice(0, 4);
+    b.innerHTML = '<div class="nlt-card__foto"><span class="nlt-card__badge nlt-card__badge--' + esc(a.tipo) + '">' + etichetta + '</span>' +
+      (a.foto ? '<img src="' + esc(urlFoto(a)) + '" alt="' + esc(a.marca + ' ' + a.modello) + '" width="1000" height="625" loading="lazy" decoding="async">' : '') + '</div>' +
+      '<div class="nlt-card__corpo"><p class="nlt-card__marca">' + esc(a.marca) + '</p><h3 class="nlt-card__modello">' + esc(a.modello) + '</h3>' +
+      '<p class="nlt-card__vers">' + esc(a.versione) + '</p><div class="nlt-card__tags">' + tags.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
+      '<p class="nlt-card__prezzo"><span class="nlt-card__da">da</span><span class="nlt-card__euro">' + euro(conIva(canone(c))) + ' €</span><span class="nlt-card__da">/mese ' + ivaTesto() + '</span>' +
+      '<span class="nlt-card__cond">' + c[0] + ' mesi · ' + kmTesto(c) + ' · anticipo ' + euro(conIva(c[3])) + ' €</span></p></div>';
+    return b;
+  }
+  function altre() {
+    var g = $('[data-griglia]'), fino = Math.min(stato.vista.length, stato.mostrate + PAGINA);
+    for (var i = stato.mostrate; i < fino; i++) g.appendChild(card(stato.vista[i]));
+    stato.mostrate = fino;
+    $('[data-altre]').hidden = stato.mostrate >= stato.vista.length;
+  }
+  var tFiltro;
+  $$('[data-f]').forEach(function (el) {
+    el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', function () { clearTimeout(tFiltro); tFiltro = setTimeout(filtra, 150); });
+  });
+  $$('[data-tipo]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('[data-tipo]').forEach(function (x) { x.classList.remove('is-active'); });
+      b.classList.add('is-active'); stato.tipo = b.getAttribute('data-tipo'); filtra();
+    });
+  });
+  function impostaIva(v) {
+    stato.iva = v;
+    $$('[data-iva]').forEach(function (x) { x.classList.toggle('is-active', x.getAttribute('data-iva') === v); });
+    filtra(); if (stato.auto) aggiornaPrezzo();
+  }
+  $$('[data-iva]').forEach(function (b) { b.addEventListener('click', function () { impostaIva(b.getAttribute('data-iva')); }); });
+  $('[data-altre]').addEventListener('click', altre);
+  $('[data-griglia]').addEventListener('click', function (e) {
+    var c = e.target.closest('.nlt-card[data-id]'); if (!c) return;
+    var a = stato.tutte.filter(function (x) { return String(x.id) === c.getAttribute('data-id'); })[0];
+    if (a) apri(a);
+  });
+
+  /* ---------- dettaglio e configurazione ---------- */
+  var modal = $('[data-modal]'), ultimoFocus = null;
+  function riempi(sel, valori, scelto) {
+    sel.innerHTML = '';
+    valori.forEach(function (v) { var o = document.createElement('option'); o.value = v[0]; o.textContent = v[1]; if (String(v[0]) === String(scelto)) o.selected = true; sel.appendChild(o); });
+  }
+  function filtroCombo(d, k) {
+    return stato.auto.combo.filter(function (c) { return (d == null || c[0] === d) && (k == null || (c[1] + '|' + c[2]) === k); });
+  }
+  function costruisciConf(pref) {
+    var a = stato.auto, durate = [], visti = {};
+    a.combo.forEach(function (c) { if (!visti[c[0]]) { visti[c[0]] = 1; durate.push(c[0]); } });
+    var d = durate.indexOf(pref[0]) > -1 ? pref[0] : durate[0];
+    riempi($('[data-c="durata"]'), durate.map(function (x) { return [x, x + ' mesi']; }), d);
+    var kms = [], vk = {};
+    filtroCombo(d).forEach(function (c) { var k = c[1] + '|' + c[2]; if (!vk[k]) { vk[k] = 1; kms.push([k, kmTesto(c)]); } });
+    var kp = pref[1] + '|' + pref[2], k = vk[kp] ? kp : kms[0][0];
+    riempi($('[data-c="km"]'), kms, k);
+    var ants = filtroCombo(d, k).map(function (c) { return c[3]; }).filter(function (v, i, s) { return s.indexOf(v) === i; }).sort(function (x, y) { return x - y; });
+    var an = ants.indexOf(pref[3]) > -1 ? pref[3] : ants[0];
+    riempi($('[data-c="anticipo"]'), ants.map(function (x) { return [x, x ? euro(conIva(x)) + ' €' : 'Zero']; }), an);
+    stato.sel = filtroCombo(d, k).filter(function (c) { return c[3] === an; })[0];
+  }
+  function leggiConf() {
+    var d = Number($('[data-c="durata"]').value), k = $('[data-c="km"]').value.split('|'), an = Number($('[data-c="anticipo"]').value);
+    costruisciConf([d, Number(k[0]), k[1] === 'true', an]);
+    aggiornaPrezzo();
+  }
+  $$('[data-c="durata"],[data-c="km"],[data-c="anticipo"],[data-c="gomme"],[data-c="sost"]').forEach(function (el) { el.addEventListener('change', leggiConf); });
+  function aggiornaPrezzo() {
+    var c = stato.sel; if (!c) return;
+    var g = $('[data-c="gomme"]'), s = $('[data-c="sost"]');
+    [['g', 5, g], ['s', 6, s]].forEach(function (x) {
+      var box = $('[data-opz="' + x[0] + '"]'), v = c[x[1]];
+      box.classList.toggle('is-off', v == null);
+      if (v === 'I') { x[2].checked = true; x[2].disabled = true; $('[data-' + x[0] + '-prezzo]').textContent = x[0] === 's' ? '(inclusa)' : '(incluse)'; }
+      else { x[2].disabled = false; if (typeof v === 'number') $('[data-' + x[0] + '-prezzo]').textContent = '+' + euro(conIva(v)) + ' €/mese'; }
+    });
+    var tot = canone(c, g.checked, s.checked);
+    $('[data-m-canone]').textContent = euro(conIva(tot));
+    $('[data-m-iva]').textContent = ivaTesto() + ' · ' + c[0] + ' mesi · ' + kmTesto(c);
+    $('[data-m-anticipo]').textContent = c[3] ? 'Anticipo ' + euro(conIva(c[3])) + ' € ' + ivaTesto() : 'Senza anticipo';
+  }
+  function riga(dt, dd) { return dd || dd === 0 ? '<dt>' + esc(dt) + '</dt><dd>' + esc(dd) + '</dd>' : ''; }
+  function apri(a) {
+    ultimoFocus = document.activeElement;
+    stato.auto = a;
+    var foto = $('[data-m-foto]');
+    if (a.foto) { foto.src = urlFoto(a); foto.alt = a.marca + ' ' + a.modello; foto.parentNode.hidden = false; } else { foto.parentNode.hidden = true; }
+    $('[data-m-tag]').textContent = (a.tipo === 'Usato' ? 'USATO GARANTITO · ' : a.tipo === 'Green' ? 'ELETTRICA/IBRIDA · ' : '') + a.marca;
+    $('[data-m-titolo]').textContent = a.modello;
+    $('[data-m-vers]').textContent = a.versione;
+    $('[data-c="gomme"]').checked = false; $('[data-c="sost"]').checked = false;
+    var c0 = a.combo[a.base]; costruisciConf([c0[0], c0[1], c0[2], c0[3]]); aggiornaPrezzo();
+    var p = a.penali || {};
+    $('[data-m-scheda]').innerHTML = riga('Alimentazione', a.alimentazione) + riga('Cambio', a.cambio) + riga('Trazione', a.trazione) +
+      riga('Potenza', a.cv ? a.cv + ' CV' + (a.kw ? ' / ' + a.kw + ' kW' : '') : '') + riga('Consumo misto', a.consumo ? a.consumo + ' l/100 km' : '') +
+      riga('Autonomia', a.autonomia ? a.autonomia + ' km' : '') + riga('CO₂', a.co2 ? a.co2 + ' g/km' : '') + riga('Posti', a.posti) +
+      riga('Bagagliaio', a.bagagliaio ? a.bagagliaio + ' l' : '') + riga('Colore', a.colore) +
+      riga('Optional', (a.optional || []).join(', ')) + riga('Neopatentati', a.neopatentati ? 'Sì' : 'No') +
+      riga('Disponibilità', a.disponibili ? a.disponibili + ' veicoli' : '') +
+      riga('Penale furto', p.furto != null ? euro(p.furto) + ' €' : '') + riga('Penale incidente', p.incidente != null ? euro(p.incidente) + ' €' : '') +
+      riga('Penale danni', p.danni != null ? euro(p.danni) + ' €' : '');
+    mostra('det');
+    modal.hidden = false;
+    $('.nlt-modal__x').focus();
+    if (history.replaceState) { params.set('auto', a.id); history.replaceState(null, '', '?' + params.toString()); }
+  }
+  function chiudi() {
+    modal.hidden = true; stato.auto = null;
+    if (history.replaceState) { params.delete('auto'); var q = params.toString(); history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); }
+    if (ultimoFocus) ultimoFocus.focus();
+  }
+  function apriDaLink() {
+    var id = params.get('auto'); if (!id) return;
+    var a = stato.tutte.filter(function (x) { return String(x.id) === id; })[0]; if (a) apri(a);
+  }
+  function mostra(cosa) {
+    $('.nlt-det').hidden = cosa !== 'det';
+    $('[data-form]').hidden = cosa !== 'form';
+    $('[data-ok]').hidden = cosa !== 'ok';
+    $('.nlt-modal__box').scrollTop = 0;
+  }
+  $$('[data-chiudi]').forEach(function (el) { el.addEventListener('click', chiudi); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) chiudi(); });
+  $('[data-apri-form]').addEventListener('click', function () {
+    $('[data-riep]').textContent = descrizione(); mostra('form');
+    var f = $('[data-form] input[name="first_name"]'); if (f) f.focus();
+  });
+  $('[data-indietro]').addEventListener('click', function () { mostra('det'); });
+
+  function servizi() {
+    var s = [];
+    if ($('[data-c="gomme"]').checked) s.push('Gomme invernali');
+    if ($('[data-c="sost"]').checked) s.push('Auto sostitutiva');
+    return s;
+  }
+  function descrizione() {
+    var a = stato.auto, c = stato.sel;
+    return nomeAuto(a) + ' · ' + c[0] + ' mesi · ' + kmTesto(c) + ' · anticipo ' + euro(conIva(c[3])) + ' € · ' +
+      euro(conIva(canone(c, $('[data-c="gomme"]').checked, $('[data-c="sost"]').checked))) + ' €/mese ' + ivaTesto() +
+      (servizi().length ? ' · ' + servizi().join(', ') : '');
+  }
+
+  /* ---------- richiesta preventivo -> CRM ---------- */
+  var tracking = {};
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'].forEach(function (k) { if (params.get(k)) tracking[k] = params.get(k); });
+  var form = $('[data-form]'), inviato = false;
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (inviato) return;
+    var err = $('.nlt-form__err', form), bad = [];
+    $$('input[required],select[required]', form).forEach(function (inp) {
+      var ok = inp.type === 'checkbox' ? inp.checked : inp.value.trim() !== '' && inp.checkValidity();
+      inp.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok) bad.push(inp);
+    });
+    if (bad.length) { err.textContent = 'Controlla i campi evidenziati e la casella della privacy.'; err.hidden = false; bad[0].focus(); return; }
+    err.hidden = true;
+    var fd = new FormData(form);
+    if (fd.get('sito_web')) return; /* campo trappola per i programmi automatici */
+    inviato = true;
+    var btn = $('button[type="submit"]', form); btn.disabled = true; btn.textContent = 'Invio in corso…';
+    var a = stato.auto, c = stato.sel, tel = String(fd.get('phone') || '').replace(/[^\d+]/g, '');
+    if (tel && tel.charAt(0) !== '+') tel = '+39' + tel.replace(/^0039/, '');
+    var tot = canone(c, $('[data-c="gomme"]').checked, $('[data-c="sost"]').checked);
+    var payload = {
+      first_name: fd.get('first_name'), last_name: fd.get('last_name'), full_name: fd.get('first_name') + ' ' + fd.get('last_name'),
+      phone: tel, email: fd.get('email'), city: fd.get('city'),
+      profilo: fd.get('profilo'), quando_serve_auto: fd.get('quando_serve_auto'), quando_chiamare: fd.get('quando_chiamare'), note: fd.get('note'),
+      auto: nomeAuto(a), offerta_id: a.id, tipo_offerta: a.tipo,
+      durata: c[0], km: kmTesto(c), anticipo: Math.round(c[3]), servizi_aggiuntivi: servizi().join(', '),
+      canone: Math.round(tot), canone_iva_inclusa: Math.round(tot * (1 + IVA)), prezzi_mostrati: ivaTesto(), riepilogo: descrizione(),
+      venditore: agente || 'Sito', source: 'Preventivatore noleggio', tags: 'preventivatore-noleggio' + (agente ? ',agente-' + agente : ''),
+      privacy_consenso: true, marketing_consenso: !!fd.get('marketing'), privacy_data: new Date().toISOString(),
+      pagina: location.href.split('?')[0]
+    };
+    for (var k in tracking) payload[k] = tracking[k];
+    var finito = false;
+    function fine() {
+      if (finito) return; finito = true;
+      if (CONFIG.thankyou) { window.location.href = CONFIG.thankyou; return; }
+      $('[data-ok-auto]').textContent = a.marca + ' ' + a.modello; mostra('ok');
+    }
+    setTimeout(fine, 2500);
+    if (!CONFIG.webhook) { fine(); return; }
+    var corpo = JSON.stringify(payload);
+    fetch(CONFIG.webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: corpo, keepalive: true, mode: 'cors' })
+      .then(fine)
+      .catch(function () {
+        /* se il browser blocca la risposta, si rimanda in modalita' semplice: il CRM riceve comunque i dati */
+        fetch(CONFIG.webhook, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: corpo, keepalive: true, mode: 'no-cors' }).then(fine, fine);
+      });
+  });
+
+  /* rete di sicurezza: il titolo non deve restare invisibile */
+  setTimeout(function () { $$('.nlt-in').forEach(function (el) { el.style.opacity = '1'; }); }, 4000);
+});
+</script></body></html>

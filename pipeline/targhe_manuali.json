@@ -1,0 +1,12 @@
+{
+  "_nota": "Targhe segnate a mano per le foto che il riconoscimento automatico non risolve. Chiave = nome del file dell'immagine Ayvens. Valore = 4 angoli [x,y] della targa in pixel dell'immagine originale, oppure \"nessuna\" se la foto non ha targa Ayvens.",
+  "Alfa_Romeo_Junior.png": [[140,222],[175,227],[173,244],[138,235]],
+  "CITROEN-C3-AIRCROSS-_2602.png": [[267,372],[375,377],[373,409],[268,402]],
+  "Fiat_pandina_2512.png": [[173,290],[238,295],[238,317],[173,311]],
+  "Jaecoo-7.png": [[200,277],[274,277],[276,305],[201,305]],
+  "Renault-Trafic_1126.png": [[265,389],[357,392],[357,429],[265,422]],
+  "Toyota-Yarisw-Cross_1026.png": [[717,364],[786,361],[787,381],[718,384]],
+  "byd-SEAL-6-DM-I-TOURING_0926.png": [[298,275],[350,275],[350,296],[298,296]],
+  "Audi-Q8_1026.png": "nessuna",
+  "Nuova_Hyudai_Tucson.png": "nessuna"
+}
