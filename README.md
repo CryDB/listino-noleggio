@@ -4,7 +4,8 @@ Un solo listino, aggiornato da solo ogni settimana, che alimenta tutti i prevent
 
 ## Come funziona
 
-1. **Ogni lunedì mattina** (GitHub Actions, `.github/workflows/aggiorna.yml`) si scaricano tutte le offerte
+1. **Ogni lunedì mattina** un'attività programmata di Claude Code (istruzioni in `CLAUDE.md`,
+   impostazione in `HANDOFF.md`) scarica tutte le offerte
    della vetrina pubblica Ayvens: prezzi per ogni durata, chilometraggio e anticipo, supplementi gomme
    invernali e auto sostitutiva, scheda tecnica, foto.
 2. **Le foto vengono pulite**: la targa con il marchio Ayvens diventa una targa bianca/vuota, e la fascia
@@ -24,13 +25,15 @@ Un solo listino, aggiornato da solo ogni settimana, che alimenta tutti i prevent
 
 ## Aggiornare a mano
 
-Su GitHub: scheda **Actions** → *Aggiorna listino* → **Run workflow**.
+Rilancia l'attività programmata da Claude Code, oppure su GitHub: scheda **Actions** → *Aggiorna listino* →
+**Run workflow** (riserva: stesso aggiornamento, senza la sistemazione delle foto difficili).
 In locale:
 
 ```
 pip install -r pipeline/requirements.txt
 python pipeline/scarica.py dati/offerte_ayvens.json
 python pipeline/crea_catalogo.py dati/offerte_ayvens.json docs/
+python pipeline/verifica.py dati/offerte_ayvens.json docs/
 ```
 
 ## Se una foto non si pulisce
