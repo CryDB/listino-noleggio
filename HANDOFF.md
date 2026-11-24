@@ -50,10 +50,11 @@ scompattata `listino-ayvens` e scrivi:
    `listino-noleggio` (serve per leggerlo e pubblicare gli aggiornamenti).
 3. Nelle impostazioni dell'**ambiente** (environment) che userai per l'attività, l'accesso a Internet deve
    arrivare a questi indirizzi (accesso completo oppure dominio per dominio):
-   - `noleggio.ayvens.com` (le offerte)
-   - `shoponline0prd0we0sa0img.blob.core.windows.net` (le foto)
-   - `sslphotos.jato.com` (le foto da studio di riserva)
-   - `pypi.org` e `files.pythonhosted.org` (per installare i programmi necessari)
+
+    - `noleggio.ayvens.com` (le offerte)
+    - `shoponline0prd0we0sa0img.blob.core.windows.net` (le foto)
+    - `sslphotos.jato.com` (le foto da studio di riserva)
+    - `pypi.org` e `files.pythonhosted.org` (per installare i programmi necessari)
 
 ## 5. Crea l'attività programmata (5 minuti)
 
@@ -72,6 +73,7 @@ In Claude Code sul web crea una nuova **attività programmata** (scheduled task)
 
 Poi lanciala **subito una volta a mano**, senza aspettare lunedì. La prima volta ci mette 10-15 minuti.
 Controlla che:
+
 - nel riepilogo ci sia "OK, si può pubblicare";
 - su GitHub, nel repository, compaia un nuovo commit "Listino aggiornato …" (se il listino era già aggiornato
   può non esserci: va bene);
@@ -91,6 +93,7 @@ Controlla che:
 ## Ogni settimana: cosa guardare (1 minuto)
 
 Il lunedì apri il riepilogo dell'attività in Claude Code:
+
 - **Tutto ok:** non devi fare niente.
 - **"NON PUBBLICARE":** il listino della settimana prima resta online, quindi le pagine non si rompono.
   Rilancia l'attività a mano; se si ripete, avvisa Filippo (di solito vuol dire che Ayvens ha cambiato il sito).
