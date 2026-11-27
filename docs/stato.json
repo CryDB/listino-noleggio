@@ -1,20 +1,14 @@
 {
- "aggiornato": "2026-11-24",
- "generato": "2026-11-24T18:45:10+00:00",
- "offerte": 240,
- "foto_pulite": 226,
+ "aggiornato": "2026-11-27",
+ "generato": "2026-11-27T10:29:38+00:00",
+ "offerte": 242,
+ "foto_pulite": 229,
  "foto_da_controllare": [
   {
    "id": 319997,
    "auto": "FIAT 500 Hybrid Icon",
    "foto": "stesso modello",
    "url": "https://noleggio.ayvens.com/it-it/noleggio-lungo-termine/dettaglio/fiat/500?id=1dc4b8266f253c6deb1e304c45b6f305f2c92aa2"
-  },
-  {
-   "id": 324169,
-   "auto": "NISSAN QASHQAI1.3 MHEV 158 BUSINESS XTRONIC",
-   "foto": "stesso modello",
-   "url": "https://noleggio.ayvens.com/it-it/noleggio-lungo-termine/dettaglio/nissan/qashqai?id=c16065bb81e25a2f18b18de2ef0d2c6d40b22ecc"
   },
   {
    "id": 321287,
@@ -89,7 +83,7 @@
    "url": "https://noleggio.ayvens.com/it-it/noleggio-lungo-termine/dettaglio/kia/sportage?id=4de12810e736a0fc1e0cd838c2de46698ea69842"
   }
  ],
- "nuove": 0,
- "tolte": 0,
+ "nuove": 16,
+ "tolte": 14,
  "prezzi_cambiati": 0
 }

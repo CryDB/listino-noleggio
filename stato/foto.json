@@ -1861,6 +1861,46 @@
   "file": "29fd9689433e.webp",
   "esito": "ok"
  },
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2024/05/Alfa_Romeo_Junior.png": {
+  "tipo": "manuale",
+  "file": "6af3ae7c199f.webp",
+  "esito": "ok"
+ },
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/10/Toyota-Yarisw-Cross_1026.png": {
+  "tipo": "manuale",
+  "file": "ed144b5bf4ca.webp",
+  "esito": "ok"
+ },
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/09/byd-SEAL-6-DM-I-TOURING_0926.png": {
+  "tipo": "manuale",
+  "file": "4b980e7dd328.webp",
+  "esito": "ok"
+ },
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/07/CITROEN-C3-AIRCROSS-_2602.png": {
+  "tipo": "manuale",
+  "file": "71798ade76fd.webp",
+  "esito": "ok"
+ },
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2024/07/Nuova_Hyudai_Tucson.png": {
+  "tipo": "manuale",
+  "file": "97f92309390d.webp",
+  "esito": "ok"
+ },
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2024/11/Jaecoo-7.png": {
+  "tipo": "manuale",
+  "file": "ce3547bfc4b6.webp",
+  "esito": "ok"
+ },
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/10/Audi-Q8_1026.png": {
+  "tipo": "manuale",
+  "file": "0bf048de5c57.webp",
+  "esito": "ok"
+ },
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/11/Renault-Trafic_1126.png": {
+  "tipo": "manuale",
+  "file": "d544fefaeda5.webp",
+  "esito": "ok"
+ },
  "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2025/12/fiat-500-hybrida_torino_2511.png": {
   "fascia_tagliata": false,
   "score": 0.754,
@@ -1873,15 +1913,100 @@
   "file": "orig_75b104092c45.webp",
   "esito": "revisione"
  },
- "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/11/GL671HZ.jpg": {
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/11/0_e7b6ec39-7d0f-458c-a315-8d44eb96270b.jpg": {
   "fascia_tagliata": true,
   "tipo": "usato",
-  "file": "orig_cf6628b44567.webp",
-  "esito": "revisione"
+  "file": "f2f0b59d7d5b.webp",
+  "esito": "ok"
  },
- "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2024/05/Alfa_Romeo_Junior.png": {
-  "tipo": "manuale",
-  "file": "6af3ae7c199f.webp",
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/11/GK961ZY.jpg": {
+  "fascia_tagliata": true,
+  "tipo": "usato",
+  "file": "d6df95f37a37.webp",
+  "esito": "ok"
+ },
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/11/GK783RPjpg.jpg": {
+  "fascia_tagliata": true,
+  "tipo": "usato",
+  "file": "e4604eb2fd52.webp",
+  "esito": "ok"
+ },
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/11/GR338SL.jpg": {
+  "fascia_tagliata": true,
+  "tipo": "usato",
+  "file": "64e17452346d.webp",
+  "esito": "ok"
+ },
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/11/GR050EP.jpg": {
+  "fascia_tagliata": true,
+  "tipo": "usato",
+  "file": "887d90c567ca.webp",
+  "esito": "ok"
+ },
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/11/GM387YG.jpg": {
+  "fascia_tagliata": true,
+  "tipo": "usato",
+  "file": "249e2f0dfa46.webp",
+  "esito": "ok"
+ },
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/11/GR984SH.jpg": {
+  "fascia_tagliata": true,
+  "tipo": "usato",
+  "file": "419422bb3378.webp",
+  "esito": "ok"
+ },
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/11/GM135NX.jpg": {
+  "fascia_tagliata": true,
+  "tipo": "usato",
+  "file": "2e372e6aa50c.webp",
+  "esito": "ok"
+ },
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/11/GL260FA.jpg": {
+  "fascia_tagliata": true,
+  "tipo": "usato",
+  "file": "9fb135dec1ab.webp",
+  "esito": "ok"
+ },
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/11/GK570RM.jpg": {
+  "fascia_tagliata": true,
+  "tipo": "usato",
+  "file": "fa15bdabdf4d.webp",
+  "esito": "ok"
+ },
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/11/GV344ZS.jpg": {
+  "fascia_tagliata": true,
+  "tipo": "usato",
+  "file": "4c795faf8fcf.webp",
+  "esito": "ok"
+ },
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/11/GN853DJ.jpg": {
+  "fascia_tagliata": true,
+  "tipo": "usato",
+  "file": "cbe21a799538.webp",
+  "esito": "ok"
+ },
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/11/GL146FC.jpg": {
+  "fascia_tagliata": true,
+  "tipo": "usato",
+  "file": "535993ca46e6.webp",
+  "esito": "ok"
+ },
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/11/GP866ZX.jpg": {
+  "fascia_tagliata": true,
+  "tipo": "usato",
+  "file": "5b6ba9f52b35.webp",
+  "esito": "ok"
+ },
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/11/GW023WA.jpg": {
+  "fascia_tagliata": true,
+  "tipo": "usato",
+  "file": "390a6d4c2e66.webp",
+  "esito": "ok"
+ },
+ "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/11/GT501NZ.jpg": {
+  "fascia_tagliata": true,
+  "tipo": "usato",
+  "file": "c2c010c986e7.webp",
   "esito": "ok"
  },
  "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2025/10/Audi_Q3_2026.png": {
@@ -1895,16 +2020,6 @@
   "metodo": null,
   "file": "orig_e46cd0c15db0.webp",
   "esito": "revisione"
- },
- "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/10/Toyota-Yarisw-Cross_1026.png": {
-  "tipo": "manuale",
-  "file": "ed144b5bf4ca.webp",
-  "esito": "ok"
- },
- "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/09/byd-SEAL-6-DM-I-TOURING_0926.png": {
-  "tipo": "manuale",
-  "file": "4b980e7dd328.webp",
-  "esito": "ok"
  },
  "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/09/GV444ZS.jpg": {
   "fascia_tagliata": true,
@@ -1948,16 +2063,6 @@
   "file": "orig_f1fc598302a5.webp",
   "esito": "revisione"
  },
- "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/07/CITROEN-C3-AIRCROSS-_2602.png": {
-  "tipo": "manuale",
-  "file": "71798ade76fd.webp",
-  "esito": "ok"
- },
- "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2024/07/Nuova_Hyudai_Tucson.png": {
-  "tipo": "manuale",
-  "file": "97f92309390d.webp",
-  "esito": "ok"
- },
  "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/11/Volkswagen-Golf_1126.png": {
   "fascia_tagliata": false,
   "score": 0.775,
@@ -1969,11 +2074,6 @@
   "metodo": null,
   "file": "orig_48464fd89d5e.webp",
   "esito": "revisione"
- },
- "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2024/11/Jaecoo-7.png": {
-  "tipo": "manuale",
-  "file": "ce3547bfc4b6.webp",
-  "esito": "ok"
  },
  "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/06/Kia-Sportage_2602.png": {
   "fascia_tagliata": false,
@@ -1998,15 +2098,5 @@
   "metodo": null,
   "file": "orig_70f7daaae0c8.webp",
   "esito": "revisione"
- },
- "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/10/Audi-Q8_1026.png": {
-  "tipo": "manuale",
-  "file": "0bf048de5c57.webp",
-  "esito": "ok"
- },
- "https://shoponline0prd0we0sa0img.blob.core.windows.net/ald-storage-media-container-prd/2026/11/Renault-Trafic_1126.png": {
-  "tipo": "manuale",
-  "file": "d544fefaeda5.webp",
-  "esito": "ok"
  }
 }
